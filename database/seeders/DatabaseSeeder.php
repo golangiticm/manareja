@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory(50)->create();
 
         User::firstOrCreate(
             ['email' => 'admin@gmail.com'], // cari berdasarkan kolom ini

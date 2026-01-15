@@ -22,7 +22,7 @@
                         class="glightbox pulsating-play-btn"></a>
                 </div>
                 <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">
-                    <h3>Gereja BRC Sanggata</h3>
+                    <h3>{{$setting->site_name}}</h3>
                     @if (!empty($about?->description))
                         {!! $about->description !!}
                     @else
@@ -39,8 +39,7 @@
         <div class="container" data-aos="fade-up" data-aos-delay="100">
             <div class="section-title">
                 <h2>Visi & Misi</h2>
-                <p>Saat ini Gereja Bethany Indonesia-Sangatta, sedang mengemban suatu Misi dan Visi yang diberikan TUHAN
-                    sendiri, dan beberapa kali dikonfirmasi beberapa Hamba TUHAN</p>
+                <p>Berikut ini adalah VISI dan MISI pelayanan kami</p>
             </div>
             <div class="accordion accordion-flush" id="accordionVisionMission">
 
@@ -58,7 +57,7 @@
                             @if (!empty($about?->visi))
                                 {!! $about->visi !!}
                             @else
-                                <p>Belum ada visi gan 😂</p>
+                                <h3>Belum ada visi</h3>
                             @endif
 
                         </div>
@@ -79,7 +78,7 @@
                             @if (!empty($about?->misi))
                                 {!! $about->misi !!}
                             @else
-                                <p>Belum ada misi gan 😂</p>
+                                <h3>Belum ada misi</h3>
                             @endif
                         </div>
                     </div>
@@ -92,7 +91,7 @@
         <div class="container" data-aos="fade-up">
             <div class="section-title text-center">
                 <h2>Sejarah Singkat</h2>
-                <p>JEMAAT “BETHANY THE ROYAL CHURCH” SANGATTA</p>
+                <p>Berikut ini sejarah singkat gereja</p>
             </div>
 
             <div class="row justify-content-center">

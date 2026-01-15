@@ -37,7 +37,7 @@ class BankResource extends Resource
                         Forms\Components\Select::make('type')
                             ->label('Peruntukan')
                             ->options([
-                                'brc' => 'Gereja BRC Sangatta',
+                                'brc' => 'Gereja',
                                 'yys' => 'Yayasan',
                             ])
                             ->required(),
@@ -71,7 +71,7 @@ class BankResource extends Resource
                     ->badge()
                     ->formatStateUsing(function ($state) {
                         return match ($state) {
-                            'brc' => 'Gereja BRC Sangatta',
+                            'brc' => 'Gereja',
                             'yys' => 'Yayasan',
                             default => $state,
                         };

@@ -15,7 +15,8 @@ class ListQris extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            Actions\CreateAction::make()
+            ->label("QRIS Baru"),
         ];
     }
 
@@ -23,7 +24,7 @@ class ListQris extends ListRecords
     {
         return [
             'all' => Tab::make('Semua'),
-            'brc' => Tab::make('Gereja BRC Sangatta')
+            'brc' => Tab::make('Gereja')
                 ->modifyQueryUsing(fn(Builder $query) => $query->where('type', 'brc')),
             'yys' => Tab::make('Yayasan')
                 ->modifyQueryUsing(fn(Builder $query) => $query->where('type', 'yys')),

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\About;
+use App\Models\SettingApp;
 use Illuminate\Http\Request;
 
 class AboutController extends Controller
@@ -12,6 +13,7 @@ class AboutController extends Controller
      */
     public function index()
     {
+        $setting=SettingApp::first();
         $about = About::first();
 
         $kepalaDivisi = [];
@@ -22,7 +24,7 @@ class AboutController extends Controller
                 : $about->kepala_divisi;
         }
 
-        return view('components.web.about', compact('about', 'kepalaDivisi'));
+        return view('components.web.about', compact('setting','about', 'kepalaDivisi'));
     }
 
     /**

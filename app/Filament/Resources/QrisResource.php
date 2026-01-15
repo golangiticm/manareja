@@ -33,9 +33,9 @@ class QrisResource extends Resource
                         Forms\Components\Select::make('type')
                             ->label('Peruntukan')
                             ->options([
-                                'brc' => 'Gereja BRC Sangatta',
-                                'yyp' => 'Yayasan->Paud',
-                                'yys' => 'Yayasan->SD',
+                                'brc' => 'Gereja',
+                                //'yyp' => 'Yayasan->Paud',
+                                'yys' => 'Yayasan',
                             ])
                             ->required(),
                         Forms\Components\TextInput::make('atas_nama')
@@ -64,7 +64,7 @@ class QrisResource extends Resource
                     ->badge()
                     ->formatStateUsing(function ($state) {
                         return match ($state) {
-                            'brc' => 'Gereja BRC Sangatta',
+                            'brc' => 'Gereja',
                             'yys' => 'Yayasan',
                             default => $state,
                         };

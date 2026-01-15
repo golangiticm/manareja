@@ -11,6 +11,8 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages;
+use App\Models\SettingApp;
+use Illuminate\Support\Facades\Storage;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -46,7 +48,9 @@ class AdminPanelProvider extends PanelProvider
                     ->url('/')
             ])
             ->favicon(asset('images/favicon.png'))
-            ->brandLogo(asset('images/favicon.png'))->brandLogoHeight('3.2rem')
+            ->brandLogo(function(){
+                return View('logo');
+            })->brandLogoHeight('3.2rem')
             ->font('Poppins')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')

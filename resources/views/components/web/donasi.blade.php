@@ -25,8 +25,8 @@
                         title: 'Terima Kasih! 🙏',
                         html: `
               <p>Donasi Anda telah berhasil kami terima dan sedang dalam proses verifikasi oleh admin</p>
-              <p>Semoga Tuhan membalas kebaikan dan kemurahan hati Anda berlipat ganda.</p>
-              <p>Terima kasih atas dukungan dan kepercayaannya kepada pelayanan kami.</p>
+              <p>Tuhan akan membalas pesembahan Anda dengan berlipat kali ganda.</p>
+              <p>Terima kasih atas dukungan dan kepercayaannya terhadap pelayanan kami.</p>
             `,
                         icon: 'success',
                         confirmButtonText: 'Amin',

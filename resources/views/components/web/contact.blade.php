@@ -140,7 +140,7 @@
 
         <div class="mt-5" data-aos="fade-up" data-aos-delay="200">
             <iframe style="border:0; width: 100%; height: 370px;"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d249.35428041089878!2d117.5314818855699!3d0.4965549104682698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x320a35064a07356b%3A0xe54f459c88f7f4f!2sGereja%20Bethany%20Indonesia%20Jemaat%20Sangatta!5e0!3m2!1sid!2sid!4v1753175442299!5m2!1sid!2sid"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6698673236288!2d106.82817208644182!3d-6.174933109840889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sNational%20Monument!5e0!3m2!1sen!2sid!4v1761899906589!5m2!1sen!2sid"
                 frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div><!-- End Google Maps -->
 
