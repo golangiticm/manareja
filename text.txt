@@ -1,0 +1,436 @@
+┌─────────────────────────────────────────────────────────┐
+│                     CLIENT LAYER                        │
+│            (Web App / Mobile App / Desktop)             │
+└─────────────────────────────────────────────────────────┘
+                            │
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│                      API GATEWAY                        │
+│    (Routing, Auth Middleware, Rate Limiting, CORS)      │
+└─────────────────────────────────────────────────────────┘
+                            │
+        ┌───────────────────┼───────────────────┐
+        ↓                   ↓                   ↓
+┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+│ Auth Service │    │ User Service │    │Thesis Service│
+│   (MySQL)    │    │ (PostgreSQL) │    │ (PostgreSQL) │
+└──────────────┘    └──────────────┘    └──────────────┘
+        ↓                   ↓                   ↓
+┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+│   Guidance   │    │   Schedule   │    │   Document   │
+│   Service    │    │   Service    │    │   Service    │
+│ (PostgreSQL) │    │ (PostgreSQL) │    │   (MySQL)    │
+└──────────────┘    └──────────────┘    └──────────────┘
+        ↓                   ↓                   ↓
+        └───────────────────┼───────────────────┘
+                            ↓
+                  ┌──────────────────┐
+                  │   Notification   │
+                  │     Service      │
+                  │     (MySQL)      │
+                  └──────────────────┘
+```
+
+### 2.2 Alur Komunikasi Antar Service
+
+#### **Skenario 1: Mahasiswa Mengajukan Jadwal Bimbingan**
+```
+1. Mahasiswa → API Gateway → Auth Service
+   - Validasi token JWT
+   - Verifikasi role mahasiswa
+
+2. API Gateway → User Service
+   - Ambil data mahasiswa (NIM, nama, dosen pembimbing)
+
+3. API Gateway → Thesis Service
+   - Validasi mahasiswa memiliki skripsi aktif
+   - Ambil data dosen pembimbing
+
+4. API Gateway → Schedule Service
+   - Request: POST /schedules/book
+   - Body: {student_id, lecturer_id, thesis_id, date, time}
+   - Schedule Service menyimpan booking dengan status "pending"
+
+5. Schedule Service → Notification Service (async)
+   - Kirim notifikasi ke dosen tentang permintaan jadwal
+   - Event: "schedule_request_created"
+
+6. Response → Mahasiswa
+   - Status: "Jadwal berhasil diajukan, menunggu persetujuan dosen"
+```
+
+#### **Skenario 2: Dosen Menyetujui/Mengubah Jadwal**
+```
+1. Dosen → API Gateway → Auth Service
+   - Validasi token JWT
+   - Verifikasi role dosen
+
+2. API Gateway → Schedule Service
+   - Request: PUT /schedules/:id/approve atau /schedules/:id/reschedule
+   - Schedule Service update status → "approved" atau propose new time
+
+3. Schedule Service → Guidance Service
+   - Create guidance session placeholder (jika approved)
+   - Link schedule_id dengan guidance_session_id
+
+4. Schedule Service → Notification Service (async)
+   - Kirim notifikasi ke mahasiswa
+   - Event: "schedule_approved" atau "schedule_rescheduled"
+
+5. Response → Dosen
+   - Status: "Jadwal berhasil disetujui/diubah"
+```
+
+#### **Skenario 3: Admin Monitoring Progres Mahasiswa**
+```
+1. Admin → API Gateway → Auth Service
+   - Validasi token JWT
+   - Verifikasi role admin
+
+2. API Gateway → User Service
+   - List semua mahasiswa atau filter by prodi/angkatan
+
+3. API Gateway → Thesis Service
+   - Aggregate data: jumlah mahasiswa per status skripsi
+   - Statistik progres (proposal, on-progress, review, completed)
+
+4. API Gateway → Guidance Service
+   - Aggregate: rata-rata jumlah bimbingan per mahasiswa
+   - Mahasiswa dengan bimbingan < threshold
+
+5. API Gateway → Schedule Service
+   - Statistik jadwal: pending, approved, completed, cancelled
+
+6. Response → Admin
+   - Dashboard data untuk monitoring
+```
+
+### 2.3 Pola Komunikasi
+
+**Synchronous Communication (RESTful API)**:
+- Client ↔ API Gateway ↔ Services
+- Untuk operasi CRUD dan query data real-time
+
+**Asynchronous Communication (Event-Driven)**:
+- Notification Service menggunakan message queue
+- Event examples: schedule_created, thesis_approved, document_uploaded
+- Implementasi bisa menggunakan RabbitMQ atau Kafka (future enhancement)
+
+---
+
+## 3. Struktur Folder Proyek (Monorepo)
+```
+thesis-management-system/
+├── services/
+│   ├── auth-service/
+│   │   ├── cmd/
+│   │   │   └── main.go
+│   │   ├── internal/
+│   │   │   ├── config/
+│   │   │   │   └── config.go
+│   │   │   ├── handlers/
+│   │   │   │   ├── auth_handler.go
+│   │   │   │   └── token_handler.go
+│   │   │   ├── middleware/
+│   │   │   │   └── auth_middleware.go
+│   │   │   ├── models/
+│   │   │   │   ├── user.go
+│   │   │   │   └── token.go
+│   │   │   ├── repository/
+│   │   │   │   └── auth_repository.go
+│   │   │   ├── routes/
+│   │   │   │   └── routes.go
+│   │   │   └── services/
+│   │   │       └── auth_service.go
+│   │   ├── pkg/
+│   │   │   ├── database/
+│   │   │   │   └── mysql.go
+│   │   │   ├── jwt/
+│   │   │   │   └── jwt.go
+│   │   │   └── validator/
+│   │   │       └── validator.go
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   ├── go.mod
+│   │   └── go.sum
+│   │
+│   ├── user-service/
+│   │   ├── cmd/
+│   │   │   └── main.go
+│   │   ├── internal/
+│   │   │   ├── config/
+│   │   │   │   └── config.go
+│   │   │   ├── handlers/
+│   │   │   │   ├── student_handler.go
+│   │   │   │   ├── lecturer_handler.go
+│   │   │   │   └── admin_handler.go
+│   │   │   ├── middleware/
+│   │   │   │   └── auth_middleware.go
+│   │   │   ├── models/
+│   │   │   │   ├── student.go
+│   │   │   │   ├── lecturer.go
+│   │   │   │   └── admin.go
+│   │   │   ├── repository/
+│   │   │   │   └── user_repository.go
+│   │   │   ├── routes/
+│   │   │   │   └── routes.go
+│   │   │   └── services/
+│   │   │       └── user_service.go
+│   │   ├── pkg/
+│   │   │   ├── database/
+│   │   │   │   └── postgres.go
+│   │   │   └── utils/
+│   │   │       └── response.go
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   ├── go.mod
+│   │   └── go.sum
+│   │
+│   ├── thesis-service/
+│   │   ├── cmd/
+│   │   │   └── main.go
+│   │   ├── internal/
+│   │   │   ├── config/
+│   │   │   │   └── config.go
+│   │   │   ├── handlers/
+│   │   │   │   ├── thesis_handler.go
+│   │   │   │   └── milestone_handler.go
+│   │   │   ├── middleware/
+│   │   │   │   └── auth_middleware.go
+│   │   │   ├── models/
+│   │   │   │   ├── thesis.go
+│   │   │   │   └── milestone.go
+│   │   │   ├── repository/
+│   │   │   │   └── thesis_repository.go
+│   │   │   ├── routes/
+│   │   │   │   └── routes.go
+│   │   │   └── services/
+│   │   │       └── thesis_service.go
+│   │   ├── pkg/
+│   │   │   ├── database/
+│   │   │   │   └── postgres.go
+│   │   │   └── utils/
+│   │   │       └── status.go
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   ├── go.mod
+│   │   └── go.sum
+│   │
+│   ├── guidance-service/
+│   │   ├── cmd/
+│   │   │   └── main.go
+│   │   ├── internal/
+│   │   │   ├── config/
+│   │   │   │   └── config.go
+│   │   │   ├── handlers/
+│   │   │   │   ├── guidance_handler.go
+│   │   │   │   └── feedback_handler.go
+│   │   │   ├── middleware/
+│   │   │   │   └── auth_middleware.go
+│   │   │   ├── models/
+│   │   │   │   ├── guidance.go
+│   │   │   │   └── feedback.go
+│   │   │   ├── repository/
+│   │   │   │   └── guidance_repository.go
+│   │   │   ├── routes/
+│   │   │   │   └── routes.go
+│   │   │   └── services/
+│   │   │       └── guidance_service.go
+│   │   ├── pkg/
+│   │   │   ├── database/
+│   │   │   │   └── postgres.go
+│   │   │   └── utils/
+│   │   │       └── helper.go
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   ├── go.mod
+│   │   └── go.sum
+│   │
+│   ├── schedule-service/
+│   │   ├── cmd/
+│   │   │   └── main.go
+│   │   ├── internal/
+│   │   │   ├── config/
+│   │   │   │   └── config.go
+│   │   │   ├── handlers/
+│   │   │   │   ├── schedule_handler.go
+│   │   │   │   └── slot_handler.go
+│   │   │   ├── middleware/
+│   │   │   │   └── auth_middleware.go
+│   │   │   ├── models/
+│   │   │   │   ├── schedule.go
+│   │   │   │   └── time_slot.go
+│   │   │   ├── repository/
+│   │   │   │   └── schedule_repository.go
+│   │   │   ├── routes/
+│   │   │   │   └── routes.go
+│   │   │   └── services/
+│   │   │       ├── schedule_service.go
+│   │   │       └── notification_client.go
+│   │   ├── pkg/
+│   │   │   ├── database/
+│   │   │   │   └── postgres.go
+│   │   │   └── utils/
+│   │   │       └── time_validator.go
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   ├── go.mod
+│   │   └── go.sum
+│   │
+│   ├── document-service/
+│   │   ├── cmd/
+│   │   │   └── main.go
+│   │   ├── internal/
+│   │   │   ├── config/
+│   │   │   │   └── config.go
+│   │   │   ├── handlers/
+│   │   │   │   ├── document_handler.go
+│   │   │   │   └── upload_handler.go
+│   │   │   ├── middleware/
+│   │   │   │   └── auth_middleware.go
+│   │   │   ├── models/
+│   │   │   │   └── document.go
+│   │   │   ├── repository/
+│   │   │   │   └── document_repository.go
+│   │   │   ├── routes/
+│   │   │   │   └── routes.go
+│   │   │   └── services/
+│   │   │       ├── document_service.go
+│   │   │       └── storage_service.go
+│   │   ├── pkg/
+│   │   │   ├── database/
+│   │   │   │   └── mysql.go
+│   │   │   └── storage/
+│   │   │       └── file_handler.go
+│   │   ├── uploads/
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   ├── go.mod
+│   │   └── go.sum
+│   │
+│   └── notification-service/
+│       ├── cmd/
+│       │   └── main.go
+│       ├── internal/
+│       │   ├── config/
+│       │   │   └── config.go
+│       │   ├── handlers/
+│       │   │   ├── notification_handler.go
+│       │   │   └── email_handler.go
+│       │   ├── middleware/
+│       │   │   └── auth_middleware.go
+│       │   ├── models/
+│       │   │   ├── notification.go
+│       │   │   └── email_template.go
+│       │   ├── repository/
+│       │   │   └── notification_repository.go
+│       │   ├── routes/
+│       │   │   └── routes.go
+│       │   └── services/
+│       │       ├── notification_service.go
+│       │       └── email_service.go
+│       ├── pkg/
+│       │   ├── database/
+│       │   │   └── mysql.go
+│       │   └── mailer/
+│       │       └── smtp.go
+│       ├── templates/
+│       │   ├── schedule_notification.html
+│       │   └── approval_notification.html
+│       ├── .env.example
+│       ├── Dockerfile
+│       ├── go.mod
+│       └── go.sum
+│
+├── api-gateway/
+│   ├── cmd/
+│   │   └── main.go
+│   ├── internal/
+│   │   ├── config/
+│   │   │   └── config.go
+│   │   ├── middleware/
+│   │   │   ├── auth.go
+│   │   │   ├── cors.go
+│   │   │   ├── rate_limiter.go
+│   │   │   └── logger.go
+│   │   ├── proxy/
+│   │   │   └── reverse_proxy.go
+│   │   └── routes/
+│   │       └── router.go
+│   ├── pkg/
+│   │   └── httpclient/
+│   │       └── client.go
+│   ├── .env.example
+│   ├── Dockerfile
+│   ├── go.mod
+│   └── go.sum
+│
+├── shared/
+│   ├── proto/
+│   │   └── (untuk gRPC jika diperlukan)
+│   └── utils/
+│       ├── jwt/
+│       │   └── jwt.go
+│       ├── response/
+│       │   └── response.go
+│       └── validator/
+│           └── validator.go
+│
+├── docker-compose.yml
+├── docker-compose.dev.yml
+│
+├── kubernetes/
+│   ├── namespaces/
+│   │   └── thesis-system.yaml
+│   ├── deployments/
+│   │   ├── auth-deployment.yaml
+│   │   ├── user-deployment.yaml
+│   │   ├── thesis-deployment.yaml
+│   │   ├── guidance-deployment.yaml
+│   │   ├── schedule-deployment.yaml
+│   │   ├── document-deployment.yaml
+│   │   ├── notification-deployment.yaml
+│   │   └── gateway-deployment.yaml
+│   ├── services/
+│   │   ├── auth-service.yaml
+│   │   ├── user-service.yaml
+│   │   ├── thesis-service.yaml
+│   │   ├── guidance-service.yaml
+│   │   ├── schedule-service.yaml
+│   │   ├── document-service.yaml
+│   │   ├── notification-service.yaml
+│   │   └── gateway-service.yaml
+│   ├── configmaps/
+│   │   └── app-config.yaml
+│   ├── secrets/
+│   │   └── app-secrets.yaml
+│   ├── ingress/
+│   │   └── ingress.yaml
+│   └── volumes/
+│       ├── postgres-pv.yaml
+│       └── mysql-pv.yaml
+│
+├── scripts/
+│   ├── init-db.sh
+│   ├── migrate.sh
+│   └── deploy.sh
+│
+├── docs/
+│   ├── api/
+│   │   ├── auth-api.md
+│   │   ├── user-api.md
+│   │   ├── thesis-api.md
+│   │   ├── guidance-api.md
+│   │   ├── schedule-api.md
+│   │   ├── document-api.md
+│   │   └── notification-api.md
+│   ├── architecture/
+│   │   ├── system-design.md
+│   │   └── database-design.md
+│   └── deployment/
+│       ├── docker-guide.md
+│       └── kubernetes-guide.md
+│
+├── .gitignore
+├── Makefile
+└── README.md

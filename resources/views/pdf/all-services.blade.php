@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
-
+@@php
+    
+@endphp
 <head>
     <meta charset="UTF-8">
     <title>Jadwal Ibadah Raya</title>

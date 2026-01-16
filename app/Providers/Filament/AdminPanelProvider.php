@@ -2,6 +2,9 @@
 
 namespace App\Providers\Filament;
 
+use App;
+use Illuminate\Support\Facades\Storage;
+
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\Auth\Register;
 
@@ -46,7 +49,9 @@ class AdminPanelProvider extends PanelProvider
                     ->url('/')
             ])
             ->favicon(asset('images/favicon.png'))
-            ->brandLogo(asset('images/favicon.png'))->brandLogoHeight('3.2rem')
+            ->brandLogo(function () {
+                return view('logo');
+            })->brandLogoHeight('3.2rem')
             ->font('Poppins')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
