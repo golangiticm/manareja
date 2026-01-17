@@ -11,14 +11,15 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class StatsOverview extends BaseWidget
 {
-    protected static ?int $sort = 1;
+    protected static ?int $sort = 5;
+    
     protected function getStats(): array
     {
 
         return [
 
             Stat::make('Total Donasi Gereja', 'Rp. ' . number_format(
-                Donation::where('is_approved', true)->where('type', 'brc')->sum('amount'),
+                Donation::where('is_approved', true)->where('type', 'gereja')->sum('amount'),
                 0,
                 ',',
                 '.'
@@ -27,7 +28,7 @@ class StatsOverview extends BaseWidget
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('success'),
             Stat::make('Total Donasi Yayasan', 'Rp. ' . number_format(
-                Donation::where('is_approved', true)->where('type', 'yys')->sum('amount'),
+                Donation::where('is_approved', true)->where('type', 'yayasan')->sum('amount'),
                 0,
                 ',',
                 '.'

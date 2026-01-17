@@ -87,12 +87,12 @@
             <ul>
 
                 <li>
-                    <x-layouts.header.link href="{{ route('donasi', ['type' => 'brc']) }}">
+                    <x-layouts.header.link href="{{ route('donasi', ['type' => 'gereja']) }}">
                         Gereja
                     </x-layouts.header.link>
                 </li>
                 <li>
-                    <x-layouts.header.link href="{{ route('donasi', ['type' => 'yys']) }}">
+                    <x-layouts.header.link href="{{ route('donasi', ['type' => 'yayasan']) }}">
                         Yayasan
                     </x-layouts.header.link>
                 </li>

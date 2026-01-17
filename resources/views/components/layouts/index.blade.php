@@ -2,23 +2,28 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>
-        @isset($title)
-            {{ $title }} - {{ $setting->site_name }}
-        @else
-            {{ $setting->site_name }}
-        @endisset
-    </title>
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <!-- Favicons -->
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="@yield('meta_description', $setting->site_description)">
+    <meta name="keywords" content="@yield('meta_keywords', $setting->site_keywords)">
+    <meta name="author" content="{{$setting->site_name}}">
 
-    <link href="{{ asset($setting && $setting->logo ? 'storage/' . $setting->logo : 'images/favicon.png') }}"
-        rel="icon">
+    <!-- Open Graph -->
+    <meta property="og:title" content="@yield('og_title', $setting->site_title)">
+    <meta property="og:description" content="@yield('og_description', $setting->site_description)">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="@yield('og_image', Storage::url($setting->site_favicon))">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{{ Storage::url($setting->site_favicon) }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ Storage::url($setting->site_favicon) }}">
+    <link rel="shortcut icon" href="{{ Storage::url($setting->site_favicon) }}" type="image/png">
+
+    <title>@yield('title', $setting->site_title)</title>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -45,9 +50,10 @@
     {{-- @dd($hero) --}}
     <style>
         .hero::after {
-            background: url('{{ $hero }}') center top no-repeat;
+            background: url('{{ $hero }}') center center no-repeat;
             background-size: cover;
-            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
         }
     </style>
 </head>

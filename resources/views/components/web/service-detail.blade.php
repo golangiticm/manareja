@@ -34,73 +34,71 @@
 
                 {{-- untuk jadwal --}}
                 <div class="col-lg-8">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped bg-white rounded-4 overflow-hidden">
-                            <thead class="table-light">
-                                <tr>
-                                    <th rowspan="2" style="text-align: center; vertical-align: middle;">Title</th>
-                                    <th rowspan="2" style="text-align: center; vertical-align: middle;">Tanggal</th>
-                                    <th rowspan="2" style="text-align: center; vertical-align: middle;">Waktu</th>
-                                    <th rowspan="2" style="text-align: center; vertical-align: middle;">Tempat</th>
-                                    @if ($type == 'FA')
-                                        <th rowspan="2" style="text-align: center; vertical-align: middle;">Family
-                                            Altar</th>
-                                    @endif
-                                    <th colspan="2" style="text-align: center; vertical-align: middle;">Daftar
-                                        Petugas</th>
-                                </tr>
-                                <tr>
-                                    <th style="text-align: center; vertical-align: middle;">Petugas</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nama</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($services as $service)
-                                    @php
-                                        $assignments = $service->officer_service_assigments;
-                                        $rowspan = $assignments->count() > 0 ? $assignments->count() : 1;
-                                    @endphp
-
-                                    @if ($assignments->count())
-                                        @foreach ($assignments as $index => $assignment)
-                                            <tr>
-                                                @if ($index === 0)
-                                                    <td rowspan="{{ $rowspan }}">{{ $service->title }}</td>
-                                                    <td rowspan="{{ $rowspan }}">
-                                                        {{ \Carbon\Carbon::parse($service->held_at)->translatedFormat('l, d F Y') }}
-                                                    </td>
-                                                    <td rowspan="{{ $rowspan }}">{{ $service->start_time }} -
-                                                        {{ $service->end_time }}
-                                                    </td>
-                                                    <td rowspan="{{ $rowspan }}">{{ $service->location ?? '-' }}
-                                                    </td>
-                                                    @if ($type == 'FA')
-                                                        @foreach ($service->officer_service_fas as $fas)
-                                                            <td rowspan="{{ $rowspan }}">
-                                                                {{ $fas->group->name ?? '-' }}</td>
-                                                        @endforeach
-                                                    @endif
-                                                @endif
-                                                <td>{{ $assignment->officer->title ?? '-' }}</td>
-                                                <td>{{ $assignment->user->name ?? '-' }}</td>
-                                            </tr>
-                                        @endforeach
-                                    @else
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-primary">
                                         <tr>
-                                            <td>{{ $service->title }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($service->held_at)->translatedFormat('l, d F Y') }}
-                                            </td>
-                                            <td>{{ $service->start_time }} - {{ $service->end_time }}</td>
-                                            <td>{{ $service->location ?? '-' }}</td>
-                                            <td colspan="{{ $type == 'FA' ? 3 : 2 }}" style="text-align: center;">Belum ada petugas</td>
+                                            <th rowspan="2" class="text-center align-middle">Title</th>
+                                            <th rowspan="2" class="text-center align-middle">Tanggal</th>
+                                            <th rowspan="2" class="text-center align-middle">Waktu</th>
+                                            <th rowspan="2" class="text-center align-middle">Tempat</th>
+                                            @if ($type == 'FA')
+                                                <th rowspan="2" class="text-center align-middle">Family Altar</th>
+                                            @endif
+                                            <th colspan="2" class="text-center align-middle">Daftar Petugas</th>
                                         </tr>
-                                    @endif
-                                @empty
-                                    <td colspan="{{ $type == 'FA' ? 7 : 6 }}" style="text-align: center">Belum Ada
-                                        Jadwal</td>
-                                @endforelse
-                            </tbody>
-                        </table>
+                                        <tr>
+                                            <th class="text-center align-middle">Petugas</th>
+                                            <th class="text-center align-middle">Nama</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse ($services as $service)
+                                            @php
+                                                $assignments = $service->officer_service_assigments;
+                                                $rowspan = $assignments->count() > 0 ? $assignments->count() : 1;
+                                            @endphp
+
+                                            @if ($assignments->count())
+                                                @foreach ($assignments as $index => $assignment)
+                                                    <tr>
+                                                        @if ($index === 0)
+                                                            <td rowspan="{{ $rowspan }}" class="fw-semibold">{{ $service->title }}</td>
+                                                            <td rowspan="{{ $rowspan }}">
+                                                                {{ \Carbon\Carbon::parse($service->held_at)->translatedFormat('l, d F Y') }}
+                                                            </td>
+                                                            <td rowspan="{{ $rowspan }}" class="text-nowrap">{{ $service->start_time }} - {{ $service->end_time }}</td>
+                                                            <td rowspan="{{ $rowspan }}">{{ $service->location ?? '-' }}</td>
+                                                            @if ($type == 'FA')
+                                                                @foreach ($service->officer_service_fas as $fas)
+                                                                    <td rowspan="{{ $rowspan }}">{{ $fas->group->name ?? '-' }}</td>
+                                                                @endforeach
+                                                            @endif
+                                                        @endif
+                                                        <td>{{ $assignment->officer->title ?? '-' }}</td>
+                                                        <td>{{ $assignment->user->name ?? '-' }}</td>
+                                                    </tr>
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td class="fw-semibold">{{ $service->title }}</td>
+                                                    <td>{{ \Carbon\Carbon::parse($service->held_at)->translatedFormat('l, d F Y') }}</td>
+                                                    <td class="text-nowrap">{{ $service->start_time }} - {{ $service->end_time }}</td>
+                                                    <td>{{ $service->location ?? '-' }}</td>
+                                                    <td colspan="{{ $type == 'FA' ? 3 : 2 }}" class="text-center text-muted fst-italic">Belum ada petugas</td>
+                                                </tr>
+                                            @endif
+                                        @empty
+                                            <tr>
+                                                <td colspan="{{ $type == 'FA' ? 7 : 6 }}" class="text-center text-muted py-4">Belum Ada Jadwal</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

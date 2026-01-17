@@ -37,8 +37,8 @@ class BankResource extends Resource
                         Forms\Components\Select::make('type')
                             ->label('Peruntukan')
                             ->options([
-                                'brc' => 'Gereja',
-                                'yys' => 'Yayasan',
+                                'gereja' => 'Gereja',
+                                'yayasan' => 'Yayasan',
                             ])
                             ->required(),
                         Forms\Components\TextInput::make('nama_bank')
@@ -71,15 +71,15 @@ class BankResource extends Resource
                     ->badge()
                     ->formatStateUsing(function ($state) {
                         return match ($state) {
-                            'brc' => 'Gereja',
-                            'yys' => 'Yayasan',
+                            'gereja' => 'Gereja',
+                            'yayasan' => 'Yayasan',
                             default => $state,
                         };
                     })
                     ->color(function ($state) {
                         return match ($state) {
-                            'brc' => 'primary',
-                            'yys' => 'success',
+                            'gereja' => 'primary',
+                            'yayasan' => 'success',
                             default => 'gray',
                         };
                     })

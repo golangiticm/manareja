@@ -44,7 +44,7 @@ class ListDonationYayasans extends ListRecords
                         ])
                         ->placeholder('Semua'),
                     Forms\Components\Hidden::make('type')
-                        ->default('yys'),
+                        ->default('yayasan'),
                 ])
                 ->action(function (array $data) {
                     $query = http_build_query([

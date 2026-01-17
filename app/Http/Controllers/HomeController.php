@@ -21,8 +21,9 @@ class HomeController extends Controller
         $donasiBRC = Donation::where('is_approved', true)->where('type','brc')->sum('amount');
         $donasiYYS = Donation::where('is_approved', true)->where('type','yys')->sum('amount');
         $announcements = Announcement::where('is_publish', true)->orderByDesc('published_at')
-            ->take(6) // atau paginate()
+            ->take(6)
             ->get();
-        return view('components.web.home', compact('announcements', 'jemaat', 'donasiYYS', 'donasiBRC'));
+        $home = Home::first();
+        return view('components.web.home', compact('announcements', 'jemaat', 'donasiYYS', 'donasiBRC', 'home'));
     }
 }

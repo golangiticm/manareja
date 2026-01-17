@@ -7,9 +7,14 @@ use App\Models\BcmPage;
 use App\Models\CsrPage;
 use App\Models\KaderisasiPage;
 use App\Models\WeddingPage;
+use App\Models\ProgramPage;
 use Filament\Pages\Page;
 use Filament\Forms\Form;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Wizard;
 use Filament\Notifications\Notification;
 
@@ -19,7 +24,7 @@ class Program extends Page
 
     protected static ?string $navigationLabel = 'Program';
 
-    protected static ?string $navigationGroup = 'Web';
+    protected static ?string $navigationGroup = 'Landing Page';
 
     protected static string $view = 'filament.pages.program';
 
@@ -35,13 +40,16 @@ class Program extends Page
 
     public BcmPage $recordBcm;
 
+    public ProgramPage $recordPP;
+
     public function mount(): void
     {
-        $this->recordBaptism = BaptismPage::first();
-        $this->recordWedding = WeddingPage::first();
-        $this->recordCsr = CsrPage::first();
-        $this->recordKaderisasi = KaderisasiPage::first();
-        $this->recordBcm = BcmPage::first();
+        $this->recordBaptism = BaptismPage::firstOrCreate();
+        $this->recordWedding = WeddingPage::firstOrCreate();
+        $this->recordCsr = CsrPage::firstOrCreate();
+        $this->recordKaderisasi = KaderisasiPage::firstOrCreate();
+        $this->recordBcm = BcmPage::firstOrCreate();
+        $this->recordPP = ProgramPage::firstOrCreate();
 
         $this->form->fill([
             'baptism_thumbnail'     => $this->recordBaptism->thumbnail,
@@ -54,6 +62,9 @@ class Program extends Page
             'kaderisasi_description'    => $this->recordKaderisasi->description,
             'bcm_thumbnail'      => $this->recordBcm->thumbnail,
             'bcm_description'    => $this->recordBcm->description,
+            'meta_title' => $this->recordPP->meta_title,
+            'meta_description' => $this->recordPP->meta_description,
+            'meta_keywords' => $this->recordPP->meta_keywords,
         ]);
     }
 
@@ -61,6 +72,26 @@ class Program extends Page
     {
         return $form
             ->schema([
+                Section::make(__('SEO Configurations'))
+                    ->label(__('SEO Configurations'))
+                    ->columns(1)
+                    ->schema([
+                        TextInput::make('meta_title')
+                            ->label(__('Meta Title'))
+                            ->columnSpanFull(),
+                        Textarea::make('meta_description')
+                            ->label(__('Meta Description'))
+                            ->autosize()
+                            ->rows(3)
+                            ->columnSpanFull(),
+                        TagsInput::make('meta_keywords')
+                            ->separator(',')
+                            ->placeholder('Tekan Enter untuk menambah tag')
+                            ->label(__('Meta Keywords'))
+                            ->columnSpanFull()
+                            ->required(),
+                    ])
+                    ->columnSpanFull(),
                 Wizard::make([
                     Wizard\Step::make('Baptism')
                         ->schema([
@@ -183,6 +214,7 @@ class Program extends Page
     public function save(): void
     {
         $data = $this->form->getState();
+        $this->recordPP->update($data);
 
         $this->recordBaptism->update([
             'thumbnail'   => $data['baptism_thumbnail'] ?? null,

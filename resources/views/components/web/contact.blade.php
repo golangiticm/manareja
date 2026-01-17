@@ -1,4 +1,7 @@
-<x-layouts title="Kontak">
+@section('title', $meta_title)
+@section('meta_description', $meta_description)
+@section('meta_keywords', $meta_keywords)
+<x-layouts>
     <!-- Page Title -->
     @if (session('success'))
         <script>
@@ -140,7 +143,7 @@
 
         <div class="mt-5" data-aos="fade-up" data-aos-delay="200">
             <iframe style="border:0; width: 100%; height: 370px;"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6698673236288!2d106.82817208644182!3d-6.174933109840889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sNational%20Monument!5e0!3m2!1sen!2sid!4v1761899906589!5m2!1sen!2sid"
+                src="{{$setting->map_embed_code}}"
                 frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div><!-- End Google Maps -->
 

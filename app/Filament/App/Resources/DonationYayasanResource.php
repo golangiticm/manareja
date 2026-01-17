@@ -37,6 +37,11 @@ class DonationYayasanResource extends Resource
                                 fn() => Auth::user()->id
                             )
                             ->required(),
+                        Forms\Components\Hidden::make('donor_name')
+                            ->default(
+                                fn() => Auth::user()->name
+                            )
+                            ->required(),
                         Forms\Components\TextInput::make('amount')
                             ->label('Jumlah Donasi')
                             ->required()
@@ -57,7 +62,7 @@ class DonationYayasanResource extends Resource
                         Forms\Components\Textarea::make('message')
                             ->columnSpanFull(),
                         Forms\Components\Hidden::make('type')
-                            ->default('yys')
+                            ->default('yayasan')
                     ])->columns(2)
             ]);
     }
@@ -106,12 +111,12 @@ class DonationYayasanResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
             ->actions([
                 Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
             ]);
     }
 
@@ -136,6 +141,6 @@ class DonationYayasanResource extends Resource
                 SoftDeletingScope::class,
             ])
             ->where('user_id', Auth::user()->id)
-            ->where('type', 'yys');
+            ->where('type', 'yayasan');
     }
 }

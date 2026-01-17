@@ -10,9 +10,14 @@ use App\Models\Mog;
 use App\Models\Rbi;
 use App\Models\Wbi;
 use App\Models\Wn;
+use App\Models\ServicePage;
 use Filament\Pages\Page;
 use Filament\Forms\Form;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Wizard;
 use Filament\Notifications\Notification;
 use Filament\Support\Enums\Alignment;
@@ -23,7 +28,7 @@ class Service extends Page
 
     protected static ?string $navigationLabel = 'Service';
 
-    protected static ?string $navigationGroup = 'Web';
+    protected static ?string $navigationGroup = 'Landing Page';
 
     protected static string $view = 'filament.pages.service';
 
@@ -37,17 +42,20 @@ class Service extends Page
     public Ir $recordIr;
     public Wbi $recordWbi;
     public Wn $recordWn;
+    public ServicePage $recordSP;
 
     public function mount(): void
     {
-        $this->recordBoom = Boom::first();
-        $this->recordFa = Fa::first();
-        $this->recordDoa = Doa::first();
-        $this->recordMog = Mog::first();
-        $this->recordRbi = Rbi::first();
-        $this->recordIr = Ir::first();
-        $this->recordWbi = Wbi::first();
-        $this->recordWn = Wn::first();
+
+        $this->recordBoom = Boom::firstOrCreate();
+        $this->recordFa = Fa::firstOrCreate();
+        $this->recordDoa = Doa::firstOrCreate();
+        $this->recordMog = Mog::firstOrCreate();
+        $this->recordRbi = Rbi::firstOrCreate();
+        $this->recordIr = Ir::firstOrCreate();
+        $this->recordWbi = Wbi::firstOrCreate();
+        $this->recordWn = Wn::firstOrCreate();
+        $this->recordSP = ServicePage::firstOrCreate();
 
         $this->form->fill([
             'booms_thumbnail'     => $this->recordBoom->thumbnail,
@@ -66,6 +74,9 @@ class Service extends Page
             'wbis_description'    => $this->recordWbi->description,
             'wns_thumbnail'       => $this->recordWn->thumbnail,
             'wns_description'     => $this->recordWn->description,
+            'meta_title' => $this->recordSP->meta_title,
+            'meta_description' => $this->recordSP->meta_description,
+            'meta_keywords' => $this->recordSP->meta_keywords,
         ]);
     }
 
@@ -73,6 +84,26 @@ class Service extends Page
     {
         return $form
             ->schema([
+                Section::make(__('SEO Configurations'))
+                    ->label(__('SEO Configurations'))
+                    ->columns(1)
+                    ->schema([
+                        TextInput::make('meta_title')
+                            ->label(__('Meta Title'))
+                            ->columnSpanFull(),
+                        Textarea::make('meta_description')
+                            ->label(__('Meta Description'))
+                            ->autosize()
+                            ->rows(3)
+                            ->columnSpanFull(),
+                        TagsInput::make('meta_keywords')
+                            ->separator(',')
+                            ->placeholder('Tekan Enter untuk menambah tag')
+                            ->label(__('Meta Keywords'))
+                            ->columnSpanFull()
+                            ->required(),
+                    ])
+                    ->columnSpanFull(),
                 Wizard::make([
                     Wizard\Step::make('BOOM')
                         ->schema([
@@ -260,6 +291,7 @@ class Service extends Page
     public function save(): void
     {
         $data = $this->form->getState();
+        $this->recordSP->update($data);
 
         $this->recordBoom->update([
             'thumbnail'   => $data['booms_thumbnail'] ?? null,

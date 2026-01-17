@@ -3,12 +3,12 @@
     <section id="hero" class="hero section dark-background">
         <div id="hero-carousel" class="carousel carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
             <div class="container position-relative">
-                @forelse ($home->kalams as $index => $kalam)
+                @forelse ($home->kalams ?? [] as $index => $kalam)
                     <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
                         <div class="carousel-container">
                             <h2>{{ $kalam['title'] }}</h2>
                             <p>{!! $kalam['description'] !!}</p>
-                            <a href="/app" class="btn-get-started">Join Us</a>
+                            <a href="{{ $home->button_link ?? '/app' }}" class="btn-get-started">{{ $home->button_text ?? 'Join Us' }}</a>
                         </div>
                     </div>
                 @empty

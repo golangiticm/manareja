@@ -1,3 +1,6 @@
+@section('title', 'Galeri Kami-' . $gallery->title)
+@section('meta_description', $setting->meta_description)
+@section('meta_keywords', $setting->meta_keywords)
 <x-layouts>
 
     <!-- Page Title -->

@@ -14,12 +14,27 @@ class About extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
-    protected $guarded = [];
+    protected $fillable = [
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'thumbnail',
+        'link',
+        'description',
+        'visi',
+        'misi',
+        'sejarah',
+        'images',
+        'file',
+        'avatar_kepala_gembala',
+        'name_kepala_gembala',
+        'kepala_divisi',
+    ];
 
     protected $casts = [
         'images' => 'array',
         'kepala_divisi' => 'array',
-        
+
         // 'visi_misi' => 'array',
         // 'sejarah' => 'array',
         // 'struktur_organisasi' => 'array',

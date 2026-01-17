@@ -15,7 +15,7 @@ class Home extends Page
 
     protected static ?string $navigationLabel = 'Home';
 
-    protected static ?string $navigationGroup = 'Web';
+    protected static ?string $navigationGroup = 'Landing Page';
 
     protected static string $view = 'filament.pages.home';
 
@@ -25,12 +25,9 @@ class Home extends Page
 
     public function mount(): void
     {
-        $this->record = ModelsHome::first() ?? ModelsHome::create();
-
-        $this->form->fill([
-            'hero' => $this->record->hero,
-            'kalams' => $this->record->kalams,
-        ]);
+        $this->record = ModelsHome::firstOrCreate();
+        $this->data = $this->record->toArray();
+        $this->form->fill($this->data);
     }
 
     public function form(Form $form): Form
@@ -73,6 +70,17 @@ class Home extends Page
                                 ])
                                 ->collapsible(),
                         ]),
+                    Wizard\Step::make('Button')
+                        ->schema([
+                            Forms\Components\TextInput::make('button_text')
+                                ->label('Button Text')
+                                ->default('Join Us')
+                                ->required(),
+                            Forms\Components\TextInput::make('button_link')
+                                ->label('Button Link')
+                                ->default('/app')
+                                ->required(),
+                        ]),
                 ])
             ])
             ->statePath('data');
@@ -85,6 +93,8 @@ class Home extends Page
         $this->record->update([
             'hero' => $data['hero'],
             'kalams' => $data['kalams'],
+            'button_text' => $data['button_text'],
+            'button_link' => $data['button_link'],
         ]);
 
         Notification::make()

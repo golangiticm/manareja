@@ -1,4 +1,7 @@
-<x-layouts title="About">
+@section('title', $meta_title)
+@section('meta_description', $meta_description)
+@section('meta_keywords', $meta_keywords)
+<x-layouts>
     <div class="page-title dark-background">
         <div class="container position-relative">
             <h1>About</h1>
@@ -22,7 +25,7 @@
                         class="glightbox pulsating-play-btn"></a>
                 </div>
                 <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">
-                    <h3>{{$setting->site_name}}</h3>
+                    <h3>{{ $setting->site_name }}</h3>
                     @if (!empty($about?->description))
                         {!! $about->description !!}
                     @else

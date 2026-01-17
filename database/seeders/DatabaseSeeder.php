@@ -14,6 +14,7 @@ use App\Models\Ir;
 use App\Models\KaderisasiPage;
 use App\Models\Mog;
 use App\Models\Rbi;
+use App\Models\ServicePage;
 use App\Models\SettingApp;
 use App\Models\User;
 use App\Models\Wbi;
@@ -21,6 +22,7 @@ use App\Models\WeddingPage;
 use App\Models\Wn;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
@@ -38,6 +40,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'admin',
                 'password' => Hash::make('admin'),
                 'is_admin' => true,
+                'email_verified_at' => Carbon::now(),
             ]
         );
 
@@ -47,6 +50,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'user',
                 'password' => Hash::make('user'),
                 'is_admin' => false,
+                'email_verified_at' => Carbon::now(),
             ]
         );
 
@@ -54,6 +58,7 @@ class DatabaseSeeder extends Seeder
         SettingApp::firstOrCreate([]);
         About::firstOrCreate([]);
         Home::firstOrCreate([], ['kalams' => []]);
+        ServicePage::firstOrCreate([]);
 
         Boom::firstOrCreate([]);
         Fa::firstOrCreate([]);

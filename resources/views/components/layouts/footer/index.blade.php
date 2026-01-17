@@ -3,7 +3,7 @@
         <div class="row gy-4">
             <div class="col-lg-4 col-md-6 footer-about">
                 <a href="{{ url('/') }}" class="d-flex align-items-center">
-                    <span class="sitename">{{ $setting->site_name ?? 'Manareja'}}</span>
+                    <span class="sitename">{{ $setting->site_name ?? 'Manareja' }}</span>
                 </a>
                 <div class="footer-contact pt-3">
                     {{ $setting->address }}
@@ -11,7 +11,8 @@
                         <span>{{ $setting->phones[0]['number'] ?? 'Belum ada phone terdaftar' }}</span>
                     </p>
                     <p><strong>Email:</strong>
-                        <span>{{ $setting->emails[0]['email'] ?? 'Belum ada email terdaftar' }}</span></p>
+                        <span>{{ $setting->emails[0]['email'] ?? 'Belum ada email terdaftar' }}</span>
+                    </p>
                 </div>
             </div>
 
@@ -24,14 +25,10 @@
                 <h4>Follow Us</h4>
                 <p></p>
                 <div class="social-links d-flex">
-                    <a href="https://www.youtube.com/@brcsangatta6642"><i class="bi bi-youtube"></i></a>
-                    <a href="https://www.facebook.com/betesda.sangatta.3?locale=id_ID"><i
-                            class="bi bi-facebook"></i></a>
-                    <a href="https://www.instagram.com/brc.sangatta/?igsh=MWhtcWZlZmtybHQyZw%3D%3D#"><i
-                            class="bi bi-instagram"></i></a>
-                    <a href="https://www.facebook.com/boom.sangatta?locale=id_ID"><i class="bi bi-facebook"></i></a>
-                    <a href="https://www.instagram.com/boom.brc?igsh=ZnM3Nmg2NHE0ZjN5"><i
-                            class="bi bi-instagram"></i></a>
+                    <a href="{{ $setting->youtube_url }}"><i class="bi bi-youtube"></i></a>
+                    <a href="{{ $setting->facebook_url }}"><i class="bi bi-facebook"></i></a>
+                    <a href="{{ $setting->instagram_url }}"><i class="bi bi-instagram"></i></a>
+                    <a href="{{ $setting->tiktok_url }}"><i class="bi bi-tiktok"></i></a>
                 </div>
             </div>
 
@@ -39,7 +36,9 @@
     </div>
 
     <div class="container copyright text-center mt-4">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">{{ $setting->site_name ?? 'Manareja'}}</strong> <span>All Rights Reserved</span></p>
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">{{ $setting->site_name ?? 'Manareja' }}</strong>
+            <span>All Rights Reserved</span>
+        </p>
         <div class="credits">
             Designed by <a href="https://www.bitmatic.co.id">BITMATIC</a>
         </div>

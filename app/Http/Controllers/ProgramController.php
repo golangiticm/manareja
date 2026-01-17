@@ -7,6 +7,7 @@ use App\Models\BcmPage;
 use App\Models\CsrPage;
 use App\Models\KaderisasiPage;
 use App\Models\Program;
+use App\Models\ProgramPage;
 use App\Models\WeddingPage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -18,13 +19,17 @@ class ProgramController extends Controller
      */
     public function index()
     {
+        $program = ProgramPage::first();
+        $meta_title = $program->meta_title ?? 'Our Services';
+        $meta_description = $program->meta_description ?? 'Explore our range of services.';
+        $meta_keywords = $program->meta_keywords ?? 'services, offerings, solutions';
         $baptism = BaptismPage::first();
         $wedding = WeddingPage::first();
         $csr = CsrPage::first();
         $kaderisasi = KaderisasiPage::first();
         $bcm = BcmPage::first();
 
-        return view('components.web.program', compact('bcm', 'kaderisasi', 'csr', 'wedding', 'baptism'));
+        return view('components.web.program', compact('bcm', 'kaderisasi', 'csr', 'wedding', 'baptism','meta_title', 'meta_description', 'meta_keywords'));
     }
 
     /**

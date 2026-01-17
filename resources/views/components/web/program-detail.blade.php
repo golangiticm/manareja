@@ -34,31 +34,35 @@
 
                 {{-- untuk jadwal --}}
                 <div class="col-lg-8">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped bg-white rounded-4 overflow-hidden">
-                            <thead class="table-light">
-                                <tr>
-                                    <th rowspan="2" style="text-align: center; vertical-align: middle;">Title</th>
-                                    <th rowspan="2" style="text-align: center; vertical-align: middle;">Tanggal</th>
-                                    <th rowspan="2" style="text-align: center; vertical-align: middle;">Waktu</th>
-                                    <th rowspan="2" style="text-align: center; vertical-align: middle;">Tempat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($programs as $program)
-                                    <tr>
-                                        <td>{{ $program->title }}</td>
-                                        <td>{{ \Carbon\Carbon::parse($program->held_at)->translatedFormat('l, d F Y') }}
-                                        </td>
-                                        <td>{{ $program->start_time }} - {{ $program->end_time }}</td>
-                                        <td>{{ $program->location ?? '-' }}</td>
-                                    </tr>
-                                @empty
-                                    <td colspan="{{ $type == 'FA' ? 7 : 6 }}" style="text-align: center">Belum Ada
-                                        Jadwal</td>
-                                @endforelse
-                            </tbody>
-                        </table>
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-primary">
+                                        <tr>
+                                            <th class="text-center align-middle">Title</th>
+                                            <th class="text-center align-middle">Tanggal</th>
+                                            <th class="text-center align-middle">Waktu</th>
+                                            <th class="text-center align-middle">Tempat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse ($programs as $program)
+                                            <tr>
+                                                <td class="fw-semibold">{{ $program->title }}</td>
+                                                <td>{{ \Carbon\Carbon::parse($program->held_at)->translatedFormat('l, d F Y') }}</td>
+                                                <td class="text-nowrap">{{ $program->start_time }} - {{ $program->end_time }}</td>
+                                                <td>{{ $program->location ?? '-' }}</td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="4" class="text-center text-muted py-4">Belum Ada Jadwal</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div><!-- End Contact Form -->

@@ -17,7 +17,7 @@ class StatsOverview extends BaseWidget
         return [
 
             Stat::make('Total Donasi Gereja', 'Rp. ' . number_format(
-                Donation::where('is_approved', true)->where('type', 'brc')->where('user_id', Auth::user()->id)->sum('amount'),
+                Donation::where('is_approved', true)->where('type', 'gereja')->where('user_id', Auth::user()->id)->sum('amount'),
                 0,
                 ',',
                 '.'
@@ -26,7 +26,7 @@ class StatsOverview extends BaseWidget
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('success'),
             Stat::make('Total Donasi Yayasan', 'Rp. ' . number_format(
-                Donation::where('is_approved', true)->where('type', 'yys')->where('user_id', Auth::user()->id)->sum('amount'),
+                Donation::where('is_approved', true)->where('type', 'yayasan')->where('user_id', Auth::user()->id)->sum('amount'),
                 0,
                 ',',
                 '.'

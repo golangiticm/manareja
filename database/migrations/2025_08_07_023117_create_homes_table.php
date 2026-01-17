@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('hero')->nullable();
             $table->json('kalams')->nullable();
+            $table->string('button_text')->default('Join Us');
+            $table->string('button_link')->default('/app');
             $table->timestamps();
         });
     }

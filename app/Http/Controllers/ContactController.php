@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ContactMail;
 use App\Mail\ContactMessageMail;
+use App\Models\ContactPage;
 use App\Models\Email;
 use App\Models\SettingApp;
 use Illuminate\Http\Request;
@@ -16,8 +17,12 @@ class ContactController extends Controller
      */
     public function index()
     {
+        $contactPage = ContactPage::first();
+        $meta_title = $contactPage->meta_title ?? 'contactPage Us';
+        $meta_description = $contactPage->meta_description ?? 'Learn more contact us.';
+        $meta_keywords = $contactPage->meta_keywords ?? 'contact, company, info';
         $contact = SettingApp::first();
-        return view('components.web.contact', compact('contact'));
+        return view('components.web.contact', compact('contact','meta_title','meta_description','meta_keywords'));
     }
 
     /**

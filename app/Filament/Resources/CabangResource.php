@@ -24,7 +24,7 @@ class CabangResource extends Resource
 
     protected static ?string $navigationLabel = 'Cabang';
 
-    protected static ?string $navigationGroup = 'Web';
+    // protected static ?string $navigationGroup = 'Web';
 
     protected static ?string $modelLabel = 'Cabang';
 

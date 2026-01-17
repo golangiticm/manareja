@@ -2,12 +2,12 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\PageVisit;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class VerifyIsAdmin
+class TrackPageVisit
 {
     /**
      * Handle an incoming request.
@@ -16,11 +16,13 @@ class VerifyIsAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::user() && Auth::user()->is_admin) {
-            return $next($request);
+        if ($request->isMethod('get') && !$request->is('admin/*')) {
+            PageVisit::create([
+                'page' => $request->path(),
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+            ]);
         }
-
-        return redirect('/app');
-        // abort(403, 'kamu tidak memiliki akses pada page ini');
+        return $next($request);
     }
 }

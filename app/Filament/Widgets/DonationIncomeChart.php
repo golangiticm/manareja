@@ -11,7 +11,7 @@ class DonationIncomeChart extends ChartWidget
 
     protected static ?string $heading = 'Grafik Pendapatan Donasi Gereja Tahunan';
 
-    protected static ?int $sort = 2;
+    protected static ?int $sort = 3;
 
     protected function getData(): array
     {
@@ -20,7 +20,7 @@ class DonationIncomeChart extends ChartWidget
         $donations = Donation::selectRaw('MONTH(created_at) as month, SUM(amount) as total')
             ->whereYear('created_at', $year)
             ->where('is_approved', true)
-            ->where('type', 'brc')
+            ->where('type', 'gereja')
             ->groupBy('month')
             ->orderBy('month')
             ->pluck('total', 'month');

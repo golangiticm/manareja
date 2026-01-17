@@ -76,7 +76,7 @@ class DonationResource extends Resource
                         Forms\Components\Toggle::make('is_approved')
                             ->required(),
                         Forms\Components\Hidden::make('type')
-                            ->default('brc')
+                            ->default('gereja')
                     ])
                     ->columns(3)
             ]);
@@ -90,7 +90,7 @@ class DonationResource extends Resource
                     ->label('Nama Donatur')
                     ->getStateUsing(function ($record) {
                         return empty(trim($record->donor_name))
-                            ? ($record->user?->name ?? 'Dancok')
+                            ? ($record->user?->name ?? 'user')
                             : $record->donor_name;
                     })
                     ->searchable(),
@@ -155,6 +155,8 @@ class DonationResource extends Resource
                         // ->query(fn($query) => $query->where('is_approved', true)),
                     ]),
             ])
+            ->defaultSort('created_at', 'desc')
+
             ->filters([
                 Tables\Filters\SelectFilter::make('purpose')->options([
                     '000' => 'Persembahan',
@@ -209,6 +211,6 @@ class DonationResource extends Resource
             ->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ])
-            ->where('type', 'brc')->with('user');
+            ->where('type', 'gereja')->with('user');
     }
 }

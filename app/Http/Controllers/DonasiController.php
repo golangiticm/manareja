@@ -16,7 +16,7 @@ class DonasiController extends Controller
     {
         $banks = Bank::where('type', $type)->get();
         $qrcodes = Qris::where('type', $type)->get();
-        if ($type == 'brc') {
+        if ($type == 'gereja') {
             $donationPurposes = [
                 '000' => 'Persembahan',
                 '010' => 'Persepuluhan',

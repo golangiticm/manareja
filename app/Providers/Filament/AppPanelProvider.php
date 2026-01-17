@@ -32,6 +32,8 @@ class AppPanelProvider extends PanelProvider
             ->path('app')
             ->login(Login::class)
             ->registration(Register::class)
+            ->passwordReset()
+            ->emailVerification()
             ->colors([
                 'primary' => Color::Amber,
             ])

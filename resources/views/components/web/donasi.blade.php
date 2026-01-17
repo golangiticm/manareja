@@ -1,11 +1,14 @@
+@section('title', 'Mari Berdonasi Bersama Kami' . $setting->sitename)
+@section('meta_description', $setting->meta_description)
+@section('meta_keywords', $setting->meta_keywords)
 <x-layouts title="Donasi">
     <div class="page-title dark-background">
         <div class="container position-relative">
-            <h1>Donasi {{ $type == 'brc' ? 'Gereja' : 'Yayasan' }}</h1>
+            <h1>Donasi {{ $type == 'gereja' ? 'Gereja' : 'Yayasan' }}</h1>
             <nav class="breadcrumbs">
                 <ol>
                     <li><a href="{{ route('home') }}">Home</a></li>
-                    <li class="current">Donasi {{ $type == 'brc' ? 'Gereja' : 'Yayasan' }}</li>
+                    <li class="current">Donasi {{ $type == 'gereja' ? 'Gereja' : 'Yayasan' }}</li>
                 </ol>
             </nav>
         </div>
@@ -15,7 +18,7 @@
             <div class="text-center mb-5">
                 <h2 class="fw-bold">Dukungan & Donasi</h2>
                 <p class="text-muted">
-                    {{ $type == 'brc' ? 'Berikan dukungan terbaik Anda untuk pelayanan dan pembangunan gereja.' : 'Berikan dukungan terbaik Anda untuk program dan misi kemanusiaan yayasan.' }}
+                    {{ $type == 'gereja' ? 'Berikan dukungan terbaik Anda untuk pelayanan dan pembangunan gereja.' : 'Berikan dukungan terbaik Anda untuk program dan misi kemanusiaan yayasan.' }}
                 </p>
             </div>
 
@@ -188,7 +191,7 @@
                 <h2 class="fw-bold">Terima Kasih untuk Dukungan Anda</h2>
                 <p class="text-dark">
                     Donasi Anda sangat berarti bagi
-                    {{ $type == 'brc' ? 'pelayanan dan misi gereja.' : 'program dan misi kemanusiaan yayasan.' }}
+                    {{ $type == 'gereja' ? 'pelayanan dan misi gereja.' : 'program dan misi kemanusiaan yayasan.' }}
                     Terima kasih atas kemurahan hati dan kepercayaannya. Tuhan memberkati. 🙏
                 </p>
             </div>

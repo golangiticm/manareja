@@ -14,9 +14,15 @@ class Home extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
-    protected $guarded = [];
 
     protected $casts = [
         'kalams' => 'array',
+    ];
+
+    protected $fillable = [
+        'hero',
+        'kalams',
+        'button_text',
+        'button_link',
     ];
 }

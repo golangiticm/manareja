@@ -10,6 +10,7 @@ use App\Models\Ir;
 use App\Models\Mog;
 use App\Models\Rbi;
 use App\Models\Service;
+use App\Models\ServicePage;
 use App\Models\Wbi;
 use App\Models\Wn;
 use Illuminate\Http\Request;
@@ -31,13 +32,17 @@ class ServiceController extends Controller
         $wbi = Wbi::first();
         $wn = Wn::first();
 
+        $servicePage = ServicePage::first();
+        $meta_title = $servicePage->meta_title ?? 'Our Services';
+        $meta_description = $servicePage->meta_description ?? 'Explore our range of services.';
+        $meta_keywords = $servicePage->meta_keywords ?? 'services, offerings, solutions';
         // $groups = Group::all();
         $groups = Group::with('users')
             ->with('leaderUser')
             ->get();
 
 
-        return view('components.web.service', compact('boom', 'doa', 'fa', 'mog', 'rbi', 'ir', 'wbi', 'wn', 'groups'));
+        return view('components.web.service', compact('boom', 'doa', 'fa', 'mog', 'rbi', 'ir', 'wbi', 'wn', 'groups','meta_title', 'meta_description', 'meta_keywords'));
     }
 
     /**

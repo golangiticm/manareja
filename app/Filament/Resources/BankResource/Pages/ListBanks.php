@@ -17,7 +17,7 @@ class ListBanks extends ListRecords
     {
         return [
             Actions\CreateAction::make()
-            ->label("Rekening Baru"),
+                ->label("Rekening Baru"),
         ];
     }
 
@@ -25,10 +25,10 @@ class ListBanks extends ListRecords
     {
         return [
             'all' => Tab::make('Semua'),
-            'brc' => Tab::make('Gereja')
-                ->modifyQueryUsing(fn(Builder $query) => $query->where('type', 'brc')),
-            'yys' => Tab::make('Yayasan')
-                ->modifyQueryUsing(fn(Builder $query) => $query->where('type', 'yys')),
+            'gereja' => Tab::make('Gereja')
+                ->modifyQueryUsing(fn(Builder $query) => $query->where('type', 'gereja')),
+            'yayasan' => Tab::make('Yayasan')
+                ->modifyQueryUsing(fn(Builder $query) => $query->where('type', 'yayasan')),
         ];
     }
 }

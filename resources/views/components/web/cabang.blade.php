@@ -1,4 +1,7 @@
-<x-layouts title="Cabang">
+@section('title', $meta_title)
+@section('meta_description', $meta_description)
+@section('meta_keywords', $meta_keywords)
+<x-layouts>
     <!-- Page Title -->
     <div class="page-title dark-background">
         <div class="container position-relative">

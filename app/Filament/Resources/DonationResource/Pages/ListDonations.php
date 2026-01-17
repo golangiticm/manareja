@@ -44,7 +44,7 @@ class ListDonations extends ListRecords
                         ])
                         ->placeholder('Semua'),
                     Forms\Components\Hidden::make('type')
-                        ->default('brc'),
+                        ->default('gereja'),
                 ])
                 ->action(function (array $data) {
                     $query = http_build_query([

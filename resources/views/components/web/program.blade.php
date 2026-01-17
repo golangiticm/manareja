@@ -1,3 +1,6 @@
+@section('title', $meta_title)
+@section('meta_description', $meta_description)
+@section('meta_keywords', $meta_keywords)
 <x-layouts title="Service">
     <!-- Page Title -->
     <div class="page-title dark-background">

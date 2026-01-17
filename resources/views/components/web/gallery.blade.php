@@ -1,3 +1,6 @@
+@section('title', 'Galeri Kami')
+@section('meta_description', $setting->meta_description)
+@section('meta_keywords', $setting->meta_keywords)
 <x-layouts title="gallery foto">
     <!-- Page Title -->
     <div class="page-title dark-background">

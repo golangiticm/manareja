@@ -13,8 +13,10 @@ class AboutController extends Controller
      */
     public function index()
     {
-        $setting=SettingApp::first();
         $about = About::first();
+        $meta_title = $about->meta_title ?? 'About Us';
+        $meta_description = $about->meta_description ?? 'Learn more about us.';
+        $meta_keywords = $about->meta_keywords ?? 'about, company, info';
 
         $kepalaDivisi = [];
 
@@ -24,7 +26,7 @@ class AboutController extends Controller
                 : $about->kepala_divisi;
         }
 
-        return view('components.web.about', compact('setting','about', 'kepalaDivisi'));
+        return view('components.web.about', compact('about', 'kepalaDivisi','meta_title','meta_description','meta_keywords'));
     }
 
     /**

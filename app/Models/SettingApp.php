@@ -14,10 +14,30 @@ class SettingApp extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
-    protected $guarded = [];
-
-     protected $casts = [
-        'phones' => 'array',
-        'emails' => 'array',
+    protected $fillable = [
+        'site_name',
+        'site_title',
+        'site_description',
+        'site_keywords',
+        'site_logo',
+        'site_favicon',
+        'address',
+        'gmap_url',
+        'map_embed_code',
+        'facebook_url',
+        'tiktok_url',
+        'instagram_url',
+        'youtube_url',
+        'phones',
+        'emails',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'phones' => 'array',
+            'emails' => 'array',
+            'site_keywords' => 'array',
+        ];
+    }
 }

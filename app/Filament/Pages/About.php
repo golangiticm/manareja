@@ -6,6 +6,10 @@ use App\Models\About as ModelsAbout;
 use Filament\Pages\Page;
 use Filament\Forms\Form;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Wizard;
 use Filament\Notifications\Notification;
 use Filament\Support\Enums\Alignment;
@@ -16,7 +20,7 @@ class About extends Page
 
     protected static ?string $navigationLabel = 'About';
 
-    protected static ?string $navigationGroup = 'Web';
+    protected static ?string $navigationGroup = 'Landing Page';
 
     protected static string $view = 'filament.pages.about';
 
@@ -26,27 +30,35 @@ class About extends Page
 
     public function mount(): void
     {
-        $this->record = ModelsAbout::first() ?? ModelsAbout::create();
-
-        $this->form->fill([
-            'thumbnail' => $this->record->thumbnail,
-            'description' => $this->record->description,
-            'link' => $this->record->link,
-            'visi' => $this->record->visi,
-            'misi' => $this->record->misi,
-            'images' => $this->record->images,
-            'sejarah' => $this->record->sejarah,
-            'avatar_kepala_gembala' => $this->record->avatar_kepala_gembala,
-            'name_kepala_gembala' => $this->record->name_kepala_gembala,
-            'kepala_divisi' => $this->record->kepala_divisi,
-            'file' => $this->record->file,
-        ]);
+        $this->record = ModelsAbout::firstOrCreate();
+        $this->data = $this->record->toArray();
+        $this->form->fill($this->data);
     }
 
     public function form(Form $form): Form
     {
         return $form
             ->schema([
+                Section::make(__('SEO Configurations'))
+                    ->label(__('SEO Configurations'))
+                    ->columns(1)
+                    ->schema([
+                        TextInput::make('meta_title')
+                            ->label(__('Meta Title'))
+                            ->columnSpanFull(),
+                        Textarea::make('meta_description')
+                            ->label(__('Meta Description'))
+                            ->autosize()
+                            ->rows(3)
+                            ->columnSpanFull(),
+                        TagsInput::make('meta_keywords')
+                            ->separator(',')
+                            ->placeholder('Tekan Enter untuk menambah tag')
+                            ->label(__('Meta Keywords'))
+                            ->columnSpanFull()
+                            ->required(),
+                    ])
+                    ->columnSpanFull(),
                 Wizard::make([
                     Wizard\Step::make('About')
                         ->schema([
@@ -167,19 +179,7 @@ class About extends Page
     {
         $data = $this->form->getState();
 
-        $this->record->update([
-            'thumbnail' => $data['thumbnail'],
-            'description' => $data['description'],
-            'link' => $data['link'],
-            'visi' => $data['visi'],
-            'misi' => $data['misi'],
-            'images' => $data['images'],
-            'sejarah' => $data['sejarah'],
-            'avatar_kepala_gembala' => $data['avatar_kepala_gembala'],
-            'name_kepala_gembala' => $data['name_kepala_gembala'],
-            'kepala_divisi' => $data['kepala_divisi'],
-            'file' => $data['file'],
-        ]);
+        $this->record->update($data);
 
         Notification::make()
             ->title('Berhasil disimpan!')
